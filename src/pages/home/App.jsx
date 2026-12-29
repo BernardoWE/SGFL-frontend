@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 import {
   ArrowCounterClockwiseIcon,
   PlusIcon,
@@ -73,11 +74,32 @@ function App() {
     return result;
   }, [invoices]);
 
-  const handleDelete = async (invoice) => {
-    const confirmed = window.confirm(
-      `Deseja realmente excluir a nota ${invoice.number}? Essa ação não poderá ser desfeita.`
-    );
-    if (!confirmed) return;
+  // const handleDelete = async (invoice) => {
+  //   const confirmed = window.confirm(
+  //     `Deseja realmente excluir a nota ${invoice.number}? Essa ação não poderá ser desfeita.`
+  //   );
+  //   if (!confirmed) return;
+
+  //   try {
+  //     await api.delete(`/api/invoices/${invoice.id}`);
+  //     setInvoices((current) => current.filter((item) => item.id !== invoice.id));
+  //     toast.success("Nota fiscal excluída.");
+  //   } catch (error) {
+  //     toast.error(getApiErrorMessage(error));
+  //   }
+  // };
+  const handleDelete = async(invoice) => {
+    const result = await Swal.fire({
+      title: 'Tem certeza?',
+      text: 'Essa nota será excluída.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sim, excluir',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#d33',
+    })
+
+    if (!result.isConfirmed) return
 
     try {
       await api.delete(`/api/invoices/${invoice.id}`);
@@ -86,7 +108,12 @@ function App() {
     } catch (error) {
       toast.error(getApiErrorMessage(error));
     }
-  };
+
+    // const newNotas = notas.filter((nota) => nota.numero !== numero)
+
+    // setNotas(newNotas)
+    // updateLocalStorage(newNotas)
+  }
 
   return (
     <MainDiv>
