@@ -27,6 +27,7 @@ import {
   ResumeHeader,
   Priorities,
   PrioritiesContainer,
+  BackToTop,
 } from "./styles";
 
 function App() {
@@ -214,6 +215,13 @@ function App() {
                 onDelete={handleDelete}
               />
             </div>
+            <BackToTop onClick={() => document.getElementById("main-content")?.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            })
+            }
+            >Voltar ao topo
+            </BackToTop>
           </Page>
         </Container>
       </SectionContainer>
