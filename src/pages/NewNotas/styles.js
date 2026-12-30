@@ -5,8 +5,8 @@ export const AddNota = styled.section`
     background-color: ${props => props.theme.grayishWhite};
     border: 1px solid ${props => props.theme.borderBlack};
     border-collapse: collapse;
-    /* min-height: 100vh; */
-    /* padding: 40px 80px; */
+    min-height: 100vh;
+    padding: 40px 360px;
     /* margin: 0px auto; */
     /* width: 100%; */
     /* display: flex; */

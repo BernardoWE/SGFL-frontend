@@ -127,12 +127,18 @@ export function EditNotas() {
                 styles={{
                   control: (base) => ({
                     ...base,
-                    backgroundColor: "#e4f2ff",
-                    border: "1px solid #03030321",
+                    backgroundColor: "#E3EDDF",
+                    border: "1px solid #E3EDDF",
                     borderRadius: "10px",
                     boxShadow: "none",
                   }),
                   input: (base) => ({ ...base, color: "#030303" }),
+                  option: (base, state) => ({
+                    ...base,
+                    backgroundColor: state.isSelected ? "#2b7459" : state.isFocused ? "#E3EDDF" : "#fff",
+                    color: state.isSelected ? "#fff" : "#1f2937",
+                    cursor: "pointer",
+                  }),
                 }}
               />
             )}
