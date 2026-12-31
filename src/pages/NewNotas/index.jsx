@@ -24,6 +24,7 @@ const schema = yup.object({
     .required("O número da nota é obrigatório")
     .matches(/^[0-9]+$/, "O número da nota deve conter apenas números"),
   cliente: yup.string().trim().required("Cliente é obrigatório"),
+  destino: yup.string().trim().required("Destino é obrigatório"),
   valor: yup
     .number()
     .typeError("O valor deve ser um número")
@@ -52,6 +53,7 @@ export function NewNotas() {
     defaultValues: {
       numero: "",
       cliente: "",
+      destino: "",
       empresa: null,
       transportadora: null,
       valor: "",
@@ -94,6 +96,12 @@ export function NewNotas() {
           <label htmlFor="cliente">Cliente *</label>
           <Input id="cliente" type="text" placeholder="Nome do cliente" {...register("cliente")} />
           <SpanErrorMessage>{errors.cliente?.message}</SpanErrorMessage>
+        </InputWrapper>
+
+         <InputWrapper>
+          <label htmlFor="destino">Cidade / UF *</label>
+          <Input id="destino" type="text" placeholder="Destino do Cliente" {...register("destino")} />
+          <SpanErrorMessage>{errors.destino?.message}</SpanErrorMessage>
         </InputWrapper>
 
         <InputWrapper>

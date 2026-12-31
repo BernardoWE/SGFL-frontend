@@ -161,7 +161,7 @@ export default function InvoiceTable({ invoices = [], loading = false, error = "
                 return (
                   <tr key={invoice.id}>
                     <td><InvoiceNumber>{invoice.number || "Sem número"}</InvoiceNumber></td>
-                    <td><Recipient>{invoice.customer || "Não informado"}</Recipient></td>
+                    <td><Recipient>{invoice.customer || "Não informado"} <br />{invoice.destination || "Não informado"}</Recipient></td>
                     <td><Carrier>{invoice.carrier || "Não informada"}</Carrier></td>
                     <td><DateText>{formatDate(invoice.estimate)}</DateText></td>
                     <td>

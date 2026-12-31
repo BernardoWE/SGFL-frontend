@@ -121,6 +121,12 @@ export function EditNotas({ onSaved }) {
           <Input id="cliente" type="text" {...register("cliente")} />
           <SpanErrorMessage>{errors.cliente?.message}</SpanErrorMessage>
         </InputWrapper>
+        
+        <InputWrapper>
+          <label htmlFor="destino">Cidade / UF *</label>
+          <Input id="destino" type="text" placeholder="Destino do Cliente" {...register("destino")} />
+          <SpanErrorMessage>{errors.destino?.message}</SpanErrorMessage>
+        </InputWrapper>
 
         <InputWrapper>
           <label>Empresa *</label>

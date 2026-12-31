@@ -27,6 +27,7 @@ export function invoiceToFormValues(invoice) {
   return {
     numero: invoice.number || "",
     cliente: invoice.customer || "",
+    destino: invoice.destination || "",
     empresa: companyOptions.find((option) => option.value === companyValue) ||
       (companyValue ? { value: companyValue, label: companyValue } : null),
     transportadora: carrierOptions.find((option) => option.value === carrierValue) ||
@@ -47,6 +48,7 @@ export function formValuesToInvoice(values, currentStatus = "pending") {
   return {
     number: String(values.numero).trim(),
     customer: String(values.cliente).trim(),
+    destination: String(values.destino).trim(),
     company: values.empresa?.value || values.empresa?.label || null,
     carrier: values.transportadora?.value || values.transportadora?.label || null,
     amount: Number(values.valor),
