@@ -2,8 +2,9 @@ import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { useSearchParams, useParams } from "react-router-dom";
 
 import api, { getApiErrorMessage } from "../../services/api";
 import { formValuesToInvoice, invoiceToFormValues, companyOptions } from "../../utils/invoiceForm";
@@ -28,12 +29,16 @@ const schema = yup.object({
   observacao: yup.string().max(5000, "A observação deve ter até 5000 caracteres"),
 });
 
-export function EditNotas() {
-  const { id } = useParams();
+export function EditNotas({ onSaved }) {
+  // const { id } = useParams();
   const navigate = useNavigate();
   const [invoice, setInvoice] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [searchParams] = useSearchParams();
+const { id: routeId } = useParams();
+
+const id = searchParams.get("editar") || routeId;
 
   const {
     register,
@@ -81,7 +86,9 @@ export function EditNotas() {
       const payload = formValuesToInvoice(values, invoice.status);
       await api.patch(`/api/invoices/${id}`, payload);
       toast.success("Nota fiscal atualizada com sucesso!");
-      navigate("/notas");
+      if (onSaved) {
+  await onSaved();
+}
     } catch (error) {
       toast.error(getApiErrorMessage(error));
     } finally {

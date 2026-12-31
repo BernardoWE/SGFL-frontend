@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { useSearchParams } from "react-router-dom";
 import {
   ArrowCounterClockwiseIcon,
   PlusIcon,
@@ -29,8 +30,36 @@ import {
   PrioritiesContainer,
   BackToTop,
 } from "./styles";
+import Modal from "../../components/Modal";
+import { EditNotas } from "../EditNotas";
 
 function App() {
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const editId = searchParams.get("editar");
+
+  function handleEditNota(nota) {
+    if (!nota?.id) {
+      console.error("Nota sem identificador");
+      return;
+    }
+
+    setSearchParams((params) => {
+      const newParams = new URLSearchParams(params);
+      newParams.set("editar", nota.id);
+      return newParams;
+    });
+  }
+
+  function handleCloseEditModal() {
+    setSearchParams((params) => {
+      const newParams = new URLSearchParams(params);
+      newParams.delete("editar");
+      return newParams;
+    }, { replace: true });
+  }
+  
   const navigate = useNavigate();
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -56,6 +85,13 @@ function App() {
   useEffect(() => {
     loadInvoices();
   }, [loadInvoices]);
+
+  async function handleInvoiceUpdated() {
+  // Atualiza as notas consultando novamente o backend
+  await loadInvoices();
+handleCloseEditModal()
+ 
+}
 
   const summary = useMemo(() => {
     const result = {
@@ -89,7 +125,7 @@ function App() {
   //     toast.error(getApiErrorMessage(error));
   //   }
   // };
-  const handleDelete = async(invoice) => {
+  const handleDelete = async (invoice) => {
     const result = await Swal.fire({
       title: 'Tem certeza?',
       text: 'Essa nota será excluída.',
@@ -211,10 +247,23 @@ function App() {
                 invoices={invoices}
                 loading={loading}
                 error={loadError}
-                onEdit={(invoice) => navigate(`/editar-nota/${invoice.id}`)}
+                onEdit={handleEditNota}
                 onDelete={handleDelete}
               />
             </div>
+            <button
+            >ARROZ</button>
+            <Modal
+  isOpen={Boolean(searchParams.get("editar"))}
+  onClose={handleCloseEditModal}
+>
+  {searchParams.get("editar") && (
+    <EditNotas
+    key={editId}
+      onSaved={handleInvoiceUpdated}
+    />
+  )}
+</Modal>
             <BackToTop onClick={() => document.getElementById("main-content")?.scrollTo({
               top: 0,
               behavior: "smooth",

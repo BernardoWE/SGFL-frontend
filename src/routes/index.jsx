@@ -11,7 +11,7 @@ export function Router() {
         <Route index element={<Navigate to="/notas" replace />} />
         <Route path="notas" element={<App />} />
         <Route path="nova-nota" element={<NewNotas />} />
-        <Route path="editar-nota/:id" element={<EditNotas />} />
+        <Route path="editar-nota/:id" />
       </Route>
       <Route path="*" element={<Navigate to="/notas" replace />} />
     </Routes>
