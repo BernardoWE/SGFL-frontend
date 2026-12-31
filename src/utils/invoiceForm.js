@@ -7,6 +7,14 @@ export const companyOptions = [
   { value: "Odontoprime", label: "Odontoprime" },
 ];
 
+export const carrierOptions = [
+  { value: "Braspress", label: "Braspress" },
+  { value: "Magalhães", label: "Magalhães" },
+  { value: "Rodonaves", label: "Rodonaves" },
+  { value: "Correios", label: "Correios" },
+  { value: "MB de Souza", label: "MB de Souza" },
+];
+
 function normalizeDate(value) {
   if (!value) return "";
   return String(value).slice(0, 10);
@@ -14,12 +22,15 @@ function normalizeDate(value) {
 
 export function invoiceToFormValues(invoice) {
   const companyValue = invoice.company || "";
+  const carrierValue = invoice.carrier || "";
 
   return {
     numero: invoice.number || "",
     cliente: invoice.customer || "",
     empresa: companyOptions.find((option) => option.value === companyValue) ||
       (companyValue ? { value: companyValue, label: companyValue } : null),
+    transportadora: carrierOptions.find((option) => option.value === carrierValue) ||
+      (carrierValue ? { value: carrierValue, label: carrierValue } : null),
     valor: invoice.amount === null || invoice.amount === undefined
       ? ""
       : Number(invoice.amount),
@@ -37,6 +48,7 @@ export function formValuesToInvoice(values, currentStatus = "pending") {
     number: String(values.numero).trim(),
     customer: String(values.cliente).trim(),
     company: values.empresa?.value || values.empresa?.label || null,
+    carrier: values.transportadora?.value || values.transportadora?.label || null,
     amount: Number(values.valor),
     issueDate: values.emissao || null,
     estimate: values.prevEntrega || null,

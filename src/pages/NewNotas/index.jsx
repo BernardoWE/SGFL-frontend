@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import api, { getApiErrorMessage } from "../../services/api";
-import { formValuesToInvoice, companyOptions } from "../../utils/invoiceForm";
+import { formValuesToInvoice, companyOptions, carrierOptions } from "../../utils/invoiceForm";
 import {
   AddNota,
   Button,
@@ -30,6 +30,7 @@ const schema = yup.object({
     .required("Valor é obrigatório")
     .positive("O valor deve ser maior que zero"),
   empresa: yup.object().nullable().required("Empresa é obrigatória"),
+  transportadora: yup.object().nullable().required("Transportadora é obrigatória"),
   emissao: yup.string().required("Data de emissão é obrigatória"),
   dataEntrega: yup.string().nullable(),
   prevEntrega: yup.string().nullable(),
@@ -52,6 +53,7 @@ export function NewNotas() {
       numero: "",
       cliente: "",
       empresa: null,
+      transportadora: null,
       valor: "",
       emissao: "",
       prevEntrega: "",
@@ -92,6 +94,39 @@ export function NewNotas() {
           <label htmlFor="cliente">Cliente *</label>
           <Input id="cliente" type="text" placeholder="Nome do cliente" {...register("cliente")} />
           <SpanErrorMessage>{errors.cliente?.message}</SpanErrorMessage>
+        </InputWrapper>
+
+        <InputWrapper>
+          <label>Transportadora *</label>
+          <Controller
+            name="transportadora"
+            control={control}
+            render={({ field }) => (
+              <SelectCompanies
+                {...field}
+                options={carrierOptions}
+                placeholder="Selecione uma transportadora"
+                isClearable
+                styles={{
+                  control: (base) => ({
+                    ...base,
+                    backgroundColor: "#E3EDDF",
+                    border: "1px solid #E3EDDF",
+                    borderRadius: "10px",
+                    boxShadow: "none",
+                  }),
+                  input: (base) => ({ ...base, color: "#030303" }),
+                  option: (base, state) => ({
+                    ...base,
+                    backgroundColor: state.isSelected ? "#2b7459" : state.isFocused ? "#E3EDDF" : "#fff",
+                    color: state.isSelected ? "#fff" : "#1f2937",
+                    cursor: "pointer",
+                  }),
+                }}
+              />
+            )}
+          />
+          <SpanErrorMessage>{errors.transportadora?.message}</SpanErrorMessage>
         </InputWrapper>
 
         <InputWrapper>

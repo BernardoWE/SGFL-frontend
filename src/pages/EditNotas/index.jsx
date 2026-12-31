@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { useSearchParams, useParams } from "react-router-dom";
 
 import api, { getApiErrorMessage } from "../../services/api";
-import { formValuesToInvoice, invoiceToFormValues, companyOptions } from "../../utils/invoiceForm";
+import { formValuesToInvoice, invoiceToFormValues, companyOptions, carrierOptions } from "../../utils/invoiceForm";
 import {
   AddNota,
   Button,
@@ -23,6 +23,7 @@ const schema = yup.object({
   cliente: yup.string().trim().required("Cliente é obrigatório"),
   valor: yup.number().typeError("O valor deve ser um número").required("Valor é obrigatório").positive("O valor deve ser maior que zero"),
   empresa: yup.object().nullable().required("Empresa é obrigatória"),
+  transportadora: yup.object().nullable().required("Transportadora é obrigatória"),
   emissao: yup.string().required("Data de emissão é obrigatória"),
   dataEntrega: yup.string().nullable(),
   prevEntrega: yup.string().nullable(),
@@ -36,9 +37,9 @@ export function EditNotas({ onSaved }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [searchParams] = useSearchParams();
-const { id: routeId } = useParams();
+  const { id: routeId } = useParams();
 
-const id = searchParams.get("editar") || routeId;
+  const id = searchParams.get("editar") || routeId;
 
   const {
     register,
@@ -52,6 +53,7 @@ const id = searchParams.get("editar") || routeId;
       numero: "",
       cliente: "",
       empresa: null,
+      transportadora: null,
       valor: "",
       emissao: "",
       prevEntrega: "",
@@ -87,8 +89,8 @@ const id = searchParams.get("editar") || routeId;
       await api.patch(`/api/invoices/${id}`, payload);
       toast.success("Nota fiscal atualizada com sucesso!");
       if (onSaved) {
-  await onSaved();
-}
+        await onSaved();
+      }
     } catch (error) {
       toast.error(getApiErrorMessage(error));
     } finally {
@@ -130,6 +132,39 @@ const id = searchParams.get("editar") || routeId;
                 {...field}
                 options={companyOptions}
                 placeholder="Selecione uma empresa"
+                isClearable
+                styles={{
+                  control: (base) => ({
+                    ...base,
+                    backgroundColor: "#E3EDDF",
+                    border: "1px solid #E3EDDF",
+                    borderRadius: "10px",
+                    boxShadow: "none",
+                  }),
+                  input: (base) => ({ ...base, color: "#030303" }),
+                  option: (base, state) => ({
+                    ...base,
+                    backgroundColor: state.isSelected ? "#2b7459" : state.isFocused ? "#E3EDDF" : "#fff",
+                    color: state.isSelected ? "#fff" : "#1f2937",
+                    cursor: "pointer",
+                  }),
+                }}
+              />
+            )}
+          />
+          <SpanErrorMessage>{errors.empresa?.message}</SpanErrorMessage>
+        </InputWrapper>
+
+        <InputWrapper>
+          <label>Transportadora *</label>
+          <Controller
+            name="transportadora"
+            control={control}
+            render={({ field }) => (
+              <SelectCompanies
+                {...field}
+                options={carrierOptions}
+                placeholder="Selecione uma transportadora"
                 isClearable
                 styles={{
                   control: (base) => ({
