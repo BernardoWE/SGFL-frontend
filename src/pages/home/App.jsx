@@ -59,7 +59,7 @@ function App() {
       return newParams;
     }, { replace: true });
   }
-  
+
   const navigate = useNavigate();
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -87,11 +87,11 @@ function App() {
   }, [loadInvoices]);
 
   async function handleInvoiceUpdated() {
-  // Atualiza as notas consultando novamente o backend
-  await loadInvoices();
-handleCloseEditModal()
- 
-}
+    // Atualiza as notas consultando novamente o backend
+    await loadInvoices();
+    handleCloseEditModal()
+
+  }
 
   const summary = useMemo(() => {
     const result = {
@@ -254,16 +254,16 @@ handleCloseEditModal()
             <button
             >ARROZ</button>
             <Modal
-  isOpen={Boolean(searchParams.get("editar"))}
-  onClose={handleCloseEditModal}
->
-  {searchParams.get("editar") && (
-    <EditNotas
-    key={editId}
-      onSaved={handleInvoiceUpdated}
-    />
-  )}
-</Modal>
+              isOpen={Boolean(searchParams.get("editar"))}
+              onClose={handleCloseEditModal}
+            >
+              {searchParams.get("editar") && (
+                <EditNotas
+                  key={editId}
+                  onSaved={handleInvoiceUpdated}
+                />
+              )}
+            </Modal>
             <BackToTop onClick={() => document.getElementById("main-content")?.scrollTo({
               top: 0,
               behavior: "smooth",
